@@ -137,7 +137,7 @@ This preset will:
 
 - **Schedule**: Saturday night, 9 PM-midnight `America/Edmonton`
 - **Grouping**: One `weekly dependency update` PR for dependency updates
-- **Automerge**: Disabled for normal dependency update PRs
+- **Automerge**: CI-gated PR automerge (`automergeType: "pr"`) for `patch`, `pin`, `digest`, and `pinDigest` updates; weekly PRs containing any `minor` or `major` update stay open for human review
 - **PR Limits**: 1/hour, 1 concurrent PR, 1 concurrent branch
 - **Commit Format**: `chore(deps): update {package} to {version}`
 - **Branch Prefix**: `renovate/`
@@ -151,10 +151,10 @@ This preset will:
 
 | Layer | Version Strategy | Automerge |
 |-------|-----------------|-----------|
-| SDK | Pin all versions | Disabled |
-| SMRT | Pin SDK, bump others | Disabled |
-| Applications | Semver ranges (bump) | Disabled |
-| Sites | Semver ranges | Disabled |
+| SDK | Pin all versions | Patches, pins & digests (CI-gated PR) |
+| SMRT | Pin SDK, bump others | Patches, pins & digests (CI-gated PR) |
+| Applications | Semver ranges (bump) | Patches, pins & digests (CI-gated PR) |
+| Sites | Semver ranges | Patches, pins & digests (CI-gated PR) |
 
 ### Schedule Overrides
 

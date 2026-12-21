@@ -33,8 +33,7 @@
       "description": "Keep SMRT dependency updates in the weekly organization PR",
       "matchPackageNames": ["*"],
       "groupName": "weekly dependency update",
-      "groupSlug": "weekly-dependency-update",
-      "automerge": false
+      "groupSlug": "weekly-dependency-update"
     }
   ]
 }
