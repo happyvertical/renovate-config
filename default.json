@@ -29,11 +29,12 @@
   "branchPrefix": "renovate/",
   "groupName": "weekly dependency update",
   "groupSlug": "weekly-dependency-update",
+  "automergeType": "pr",
   "minor": {
     "automerge": false
   },
   "patch": {
-    "automerge": false
+    "automerge": true
   },
   "major": {
     "automerge": false
@@ -66,7 +67,17 @@
       "matchPackageNames": ["*"],
       "matchUpdateTypes": ["major", "minor", "patch", "pin", "digest", "pinDigest"],
       "groupName": "weekly dependency update",
-      "groupSlug": "weekly-dependency-update",
+      "groupSlug": "weekly-dependency-update"
+    },
+    {
+      "description": "Automerge patch, pin, and digest updates after CI passes",
+      "matchUpdateTypes": ["patch", "pin", "digest", "pinDigest"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Require human review for minor and major updates",
+      "matchUpdateTypes": ["major", "minor"],
       "automerge": false
     }
   ]

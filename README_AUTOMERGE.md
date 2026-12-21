@@ -4,7 +4,7 @@
 
 - **Cadence**: One weekly PR on Saturday night, 9 PM-midnight `America/Edmonton`
 - **Grouping**: Major, minor, patch, pin, and digest updates share the `weekly dependency update` PR
-- **Automerge**: Disabled for normal dependency update PRs
+- **Automerge**: CI-gated PR automerge (`automergeType: "pr"`) when the weekly PR contains only `patch`, `pin`, `digest`, or `pinDigest` updates; weekly PRs containing any `minor` or `major` update require human review
 - **Vulnerability Alerts**: Always create PR (never automerge)
 - **Standalone Lockfile Maintenance**: Disabled for pnpm repos to avoid a second PR
 
