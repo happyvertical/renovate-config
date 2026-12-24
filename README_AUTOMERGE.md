@@ -3,8 +3,9 @@
 ## Current Behavior
 
 - **Cadence**: One weekly PR on Saturday night, 9 PM-midnight `America/Edmonton`
-- **Grouping**: Major, minor, patch, pin, and digest updates share the `weekly dependency update` PR
-- **Automerge**: CI-gated PR automerge (`automergeType: "pr"`) when the weekly PR contains only `patch`, `pin`, `digest`, or `pinDigest` updates; weekly PRs containing any `minor` or `major` update require human review
+- **Grouping**: Minor, patch, pin, and digest updates share the `weekly dependency update` PR
+- **Major updates**: Listed on the Dependency Dashboard; ticking one opens its PR. Keep `separateMajorMinor: true`: when it is `false`, a new major hides patch and digest updates on the version in use
+- **Automerge**: CI-gated PR automerge (`automergeType: "pr"`) when the weekly PR contains only `patch`, `pin`, `digest`, or `pinDigest` updates; weekly PRs containing any `minor` update require human review
 - **Vulnerability Alerts**: Always create PR (never automerge)
 - **Standalone Lockfile Maintenance**: Disabled for pnpm repos to avoid a second PR
 

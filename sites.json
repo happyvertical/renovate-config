@@ -32,12 +32,6 @@
       "description": "Ignore file: dependencies",
       "matchCurrentValue": "/^file:/",
       "enabled": false
-    },
-    {
-      "description": "Keep site dependency updates in the weekly organization PR",
-      "matchPackageNames": ["*"],
-      "groupName": "weekly dependency update",
-      "groupSlug": "weekly-dependency-update"
     }
   ]
 }

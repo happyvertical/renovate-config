@@ -124,7 +124,8 @@ If you're using `@happyvertical/*` packages in your project, you can use our cli
 ```
 
 This preset will:
-- Create one weekly dependency update PR on Saturday night
+- Create one weekly dependency update PR on Saturday night, without major updates
+- List major updates on the Dependency Dashboard until someone ticks them
 - Label `@happyvertical/*` package updates
 - Require review before merging updates
 - Configure GitHub Packages registry
@@ -136,9 +137,10 @@ This preset will:
 ### Base Settings (`default.json`)
 
 - **Schedule**: Saturday night, 9 PM-midnight `America/Edmonton`
-- **Grouping**: One `weekly dependency update` PR for dependency updates
-- **Automerge**: CI-gated PR automerge (`automergeType: "pr"`) for `patch`, `pin`, `digest`, and `pinDigest` updates; weekly PRs containing any `minor` or `major` update stay open for human review
-- **PR Limits**: 1/hour, 1 concurrent PR, 1 concurrent branch
+- **Grouping**: One `weekly dependency update` PR for `minor`, `patch`, `pin`, `digest`, `pinDigest` and `replacement` updates
+- **Major updates**: Kept out of the weekly PR; each waits on the Dependency Dashboard until someone ticks it. The current major keeps getting its own minor, patch and digest updates
+- **Automerge**: CI-gated PR automerge (`automergeType: "pr"`) for `patch`, `pin`, `digest`, and `pinDigest` updates; weekly PRs containing any `minor` update stay open for human review
+- **PR Limits**: 1/hour, 3 concurrent PRs, 3 concurrent branches, so an open major or security PR does not block the weekly one. Ticked dashboard items ignore the limit but still count towards it, so three open PRs can delay the weekly one
 - **Commit Format**: `chore(deps): update {package} to {version}`
 - **Branch Prefix**: `renovate/`
 - **Labels**: `dependencies`, `renovate`

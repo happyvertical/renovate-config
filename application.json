@@ -44,12 +44,6 @@
       "description": "Label web scraping tools",
       "matchPackageNames": ["cheerio", "jsdom", "playwright", "happy-dom"],
       "labels": ["dependencies", "scraping"]
-    },
-    {
-      "description": "Keep application dependency updates in the weekly organization PR",
-      "matchPackageNames": ["*"],
-      "groupName": "weekly dependency update",
-      "groupSlug": "weekly-dependency-update"
     }
   ]
 }

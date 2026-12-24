@@ -9,16 +9,17 @@
   "labels": ["dependencies", "renovate"],
   "timezone": "America/Edmonton",
   "prHourlyLimit": 1,
-  "prConcurrentLimit": 1,
-  "branchConcurrentLimit": 1,
-  "groupName": "weekly dependency update",
-  "groupSlug": "weekly-dependency-update",
-  "separateMajorMinor": false,
+  "prConcurrentLimit": 3,
+  "branchConcurrentLimit": 3,
+  "separateMajorMinor": true,
   "separateMinorPatch": false,
   "separateMultipleMajor": false,
   "separateMultipleMinor": false,
   "schedule": ["* 21-23 * * 6"],
   "updateNotScheduled": false,
+  "vulnerabilityAlerts": {
+    "dependencyDashboardApproval": false
+  },
   "packageRules": [
     {
       "description": "Label @happyvertical packages",
@@ -26,10 +27,17 @@
       "labels": ["dependencies", "happyvertical"]
     },
     {
-      "description": "Keep client dependency updates in the weekly organization PR",
+      "description": "Keep client dependency updates, except majors, in the weekly PR",
       "matchPackageNames": ["*"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest", "replacement"],
       "groupName": "weekly dependency update",
       "groupSlug": "weekly-dependency-update",
+      "automerge": false
+    },
+    {
+      "description": "Major updates stay out of the weekly PR and wait for a tick on the Dependency Dashboard",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
       "automerge": false
     }
   ]

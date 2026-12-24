@@ -15,12 +15,6 @@
       "description": "Don't pin engines (node/pnpm) - breaks postUpgradeTasks when Renovate container has different versions",
       "matchDepTypes": ["engines"],
       "rangeStrategy": "replace"
-    },
-    {
-      "description": "Keep SDK dependency updates in the weekly organization PR",
-      "matchPackageNames": ["*"],
-      "groupName": "weekly dependency update",
-      "groupSlug": "weekly-dependency-update"
     }
   ]
 }
