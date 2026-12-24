@@ -29,7 +29,7 @@
     {
       "description": "Keep client dependency updates, except majors, in the weekly PR",
       "matchPackageNames": ["*"],
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest", "replacement"],
       "groupName": "weekly dependency update",
       "groupSlug": "weekly-dependency-update",
       "automerge": false

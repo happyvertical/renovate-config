@@ -137,10 +137,10 @@ This preset will:
 ### Base Settings (`default.json`)
 
 - **Schedule**: Saturday night, 9 PM-midnight `America/Edmonton`
-- **Grouping**: One `weekly dependency update` PR for `minor`, `patch`, `pin`, `digest` and `pinDigest` updates
+- **Grouping**: One `weekly dependency update` PR for `minor`, `patch`, `pin`, `digest`, `pinDigest` and `replacement` updates
 - **Major updates**: Kept out of the weekly PR; each waits on the Dependency Dashboard until someone ticks it. The current major keeps getting its own minor, patch and digest updates
 - **Automerge**: CI-gated PR automerge (`automergeType: "pr"`) for `patch`, `pin`, `digest`, and `pinDigest` updates; weekly PRs containing any `minor` update stay open for human review
-- **PR Limits**: 1/hour, 3 concurrent PRs, 3 concurrent branches, so an open major or security PR does not block the weekly one
+- **PR Limits**: 1/hour, 3 concurrent PRs, 3 concurrent branches, so an open major or security PR does not block the weekly one. Ticked dashboard items ignore the limit but still count towards it, so three open PRs can delay the weekly one
 - **Commit Format**: `chore(deps): update {package} to {version}`
 - **Branch Prefix**: `renovate/`
 - **Labels**: `dependencies`, `renovate`
