@@ -20,15 +20,13 @@
   "labels": ["dependencies", "renovate"],
   "timezone": "America/Edmonton",
   "prHourlyLimit": 1,
-  "prConcurrentLimit": 1,
-  "branchConcurrentLimit": 1,
+  "prConcurrentLimit": 3,
+  "branchConcurrentLimit": 3,
   "commitMessagePrefix": "chore(deps):",
   "commitMessageAction": "update",
   "commitMessageTopic": "{{depName}}",
   "commitMessageExtra": "to {{#if isPinDigest}}{{{newDigestShort}}}{{else}}{{#if isMajor}}{{prettyNewMajor}}{{else}}{{#if isSingleVersion}}{{prettyNewVersion}}{{else}}{{#if newValue}}{{{newValue}}}{{else}}{{{newDigestShort}}}{{/if}}{{/if}}{{/if}}{{/if}}",
   "branchPrefix": "renovate/",
-  "groupName": "weekly dependency update",
-  "groupSlug": "weekly-dependency-update",
   "automergeType": "pr",
   "minor": {
     "automerge": false
@@ -42,6 +40,7 @@
   "vulnerabilityAlerts": {
     "enabled": true,
     "labels": ["security", "dependencies", "renovate"],
+    "dependencyDashboardApproval": false,
     "automerge": false
   },
   "ignorePaths": [
@@ -51,7 +50,7 @@
     ".github/workflows/agent-policy.yml"
   ],
   "pinDigests": true,
-  "separateMajorMinor": false,
+  "separateMajorMinor": true,
   "separateMinorPatch": false,
   "separateMultipleMajor": false,
   "separateMultipleMinor": false,
@@ -63,9 +62,9 @@
   "dependencyDashboardAutoclose": false,
   "packageRules": [
     {
-      "description": "Create one Saturday-night dependency update PR",
+      "description": "Create one Saturday-night PR for everything except major updates",
       "matchPackageNames": ["*"],
-      "matchUpdateTypes": ["major", "minor", "patch", "pin", "digest", "pinDigest"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
       "groupName": "weekly dependency update",
       "groupSlug": "weekly-dependency-update"
     },
@@ -79,6 +78,11 @@
       "description": "Require human review for minor and major updates",
       "matchUpdateTypes": ["major", "minor"],
       "automerge": false
+    },
+    {
+      "description": "Major updates stay out of the weekly PR and wait for a tick on the Dependency Dashboard",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
     }
   ]
 }

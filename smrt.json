@@ -15,9 +15,7 @@
     {
       "description": "Label @happyvertical SDK packages",
       "matchPackagePatterns": ["^@happyvertical/(?!smrt-)"],
-      "labels": ["dependencies", "sdk", "upstream"],
-      "separateMajorMinor": false,
-      "separateMultipleMajor": false
+      "labels": ["dependencies", "sdk", "upstream"]
     },
     {
       "description": "Label HTML parsing libraries",
@@ -28,12 +26,6 @@
       "description": "Label glob utilities",
       "matchPackageNames": ["fast-glob", "minimatch", "glob"],
       "labels": ["dependencies", "utils"]
-    },
-    {
-      "description": "Keep SMRT dependency updates in the weekly organization PR",
-      "matchPackageNames": ["*"],
-      "groupName": "weekly dependency update",
-      "groupSlug": "weekly-dependency-update"
     }
   ]
 }
